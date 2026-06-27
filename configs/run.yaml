@@ -1,0 +1,26 @@
+# Shared run budget + scaffold. Identical for every solver → fair cross-model comparison.
+
+budget:
+  # Common practice for SWE-bench-style mini-swe-agent runs: ~40-50 steps is
+  # enough for the vast majority of resolved trajectories while bounding cost.
+  max_steps: 40
+  # Hard cap on model tokens per task (in+out) as a circuit breaker.
+  token_budget: 250000
+  # Wall-clock cap per task attempt.
+  timeout_sec: 1200
+
+scaffold: bash-only          # mini-swe-agent default; no native tool-calling → model-agnostic
+environment: docker
+
+mining:
+  # Used only by non-interactive `--yes` auto-scan to pre-filter commits by size.
+  # Accuracy is based on the code change itself (patch similarity vs the human
+  # commit B) — there is no execution gate, nothing is built/tested/installed.
+  max_files_changed: 20
+  max_lines_changed: 400
+
+aggregate:
+  # Per-task: a model's patch counts as a "match" when similarity to B >= this.
+  match_threshold: 0.50
+  # Aggregate: match-rate a cheap model must hit to be recommended over the baseline.
+  resolve_threshold: 0.40

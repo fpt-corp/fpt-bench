@@ -1,0 +1,24 @@
+# Model lineup for FPT-bench.
+# Secrets come from .env (referenced as ${ENV}); never hardcode keys here.
+
+# Solvers — the candidates being compared head-to-head.
+solvers:
+  - name: deepseek-v4-flash          # the "FPT / cheap" candidate (FPT gateway)
+    litellm_model: openai/DeepSeek-V4-Flash
+    api_base: ${FPT_API_BASE}
+    api_key: ${FPT_API_KEY}
+    # price per 1M tokens (Phase 2 cost metric); from FPT gateway listing
+    price_in_per_mtok: 0.14
+    price_out_per_mtok: 0.28
+
+  - name: claude-sonnet              # high-end baseline
+    litellm_model: anthropic/claude-sonnet-4-6
+    api_key: ${ANTHROPIC_API_KEY}
+    price_in_per_mtok: 3.00
+    price_out_per_mtok: 15.00
+
+# Task-gen model — reconstructs prompts from commits. Never a solver.
+taskgen:
+  name: claude-opus
+  litellm_model: anthropic/claude-opus-4-8
+  api_key: ${ANTHROPIC_API_KEY}

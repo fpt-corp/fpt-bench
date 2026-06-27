@@ -1,0 +1,21 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Data artifacts (large / regenerable)
+data/runs/
+data/evals/
+data/work/
+*.log
+
+# OS
+.DS_Store

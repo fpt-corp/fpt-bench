@@ -1,0 +1,49 @@
+{
+  "models": [
+    "claude-sonnet",
+    "deepseek-v4-flash"
+  ],
+  "categories": [
+    "debug"
+  ],
+  "difficulties": [
+    "hard"
+  ],
+  "overall": {
+    "claude-sonnet": {
+      "n": 1,
+      "match_rate": 1.0,
+      "mean_similarity": 0.504,
+      "mean_steps": 26,
+      "mean_steps_per_100_lines": 17.6
+    },
+    "deepseek-v4-flash": {
+      "n": 1,
+      "match_rate": 0.0,
+      "mean_similarity": 0.455,
+      "mean_steps": 43,
+      "mean_steps_per_100_lines": 29.1
+    }
+  },
+  "by_category": {
+    "debug": {
+      "hard": {
+        "claude-sonnet": {
+          "n": 1,
+          "match_rate": 1.0,
+          "mean_similarity": 0.504,
+          "mean_steps": 26,
+          "mean_steps_per_100_lines": 17.6
+        },
+        "deepseek-v4-flash": {
+          "n": 1,
+          "match_rate": 0.0,
+          "mean_similarity": 0.455,
+          "mean_steps": 43,
+          "mean_steps_per_100_lines": 29.1
+        }
+      }
+    }
+  },
+  "phase": 1
+}
